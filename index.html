@@ -1,0 +1,1928 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+
+    <meta name="description" content="MZNP — Mazen, Front-End and Python Developer. Light in the dark.">
+
+    <title>MZNP | Developer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- GSAP and ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+</head>
+
+<body class="home-page">
+
+    <!-- =========================================
+         3D INTRO
+    ========================================== -->
+
+    <div class="intro-screen" id="introScreen" aria-label="MZNP introduction">
+
+        <canvas id="introCanvas"></canvas>
+
+        <button class="intro-enter" id="enterButton" type="button">ENTER</button>
+
+    </div>
+
+
+    <!-- =========================================
+         GLOBAL LIGHT SOURCE / CUSTOM CURSOR
+    ========================================== -->
+
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <div class="ambient-light" id="ambientLight"></div>
+
+
+    <!-- =========================================
+         NAVIGATION
+    ========================================== -->
+
+    <header class="navbar" id="navbar">
+
+        <nav class="nav-inner">
+
+            <a href="#home" class="logo" aria-label="MZNP Home">
+                MZNP<span>.</span>
+            </a>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="#home">Home</a>
+                </li>
+
+                <li>
+                    <a href="projects.html" class="page-transition-link">
+                        Projects
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#info">Info</a>
+                </li>
+
+                <li>
+                    <a href="#experience">Experience</a>
+                </li>
+
+                <li>
+                    <a href="#journey">Journey</a>
+                </li>
+
+                <li>
+                    <a href="#about">Contact</a>
+                </li>
+
+            </ul>
+
+            <div class="nav-status">
+                <span class="status-dot"></span>
+                <span>AVAILABLE</span>
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main id="mainContent">
+
+
+        <!-- =====================================
+             HERO
+        ====================================== -->
+
+        <section class="hero-section" id="home">
+
+            <div class="hero-background-text" aria-hidden="true">
+                MZNP
+            </div>
+
+            <div class="hero-content">
+
+                <div class="hero-intro">
+
+                    <span class="hero-eyebrow">
+                        <span class="hero-line"></span>
+                        HELLO, I'M MAZEN
+                    </span>
+
+                    <h1 class="hero-title">
+                        BUILDING
+                        <span class="hero-title-outline">DIGITAL</span>
+                        <span class="hero-title-glow">EXPERIENCE.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Front-End Developer & Python Developer.
+                        Turning ideas into something different.
+                    </p>
+
+                    <a href="#info" class="hero-cta magnetic">
+                        <span>DISCOVER MORE</span>
+                        <span class="cta-arrow">↓</span>
+                    </a>
+
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="hero-image-frame">
+
+                        <div class="hero-image-glow"></div>
+
+                        <img
+                            src="profile.jpg"
+                            alt="Mazen - MZNP"
+                            class="hero-image"
+                            fetchpriority="high"
+                        >
+
+                    </div>
+
+                    <div class="hero-image-caption">
+                        <span>THE PERSON BEHIND THE CODE</span>
+                        <span>01 — MZNP</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-bottom">
+
+                <span>SCROLL TO EXPLORE</span>
+
+                <div class="scroll-indicator">
+                    <span></span>
+                </div>
+
+                <span>BLACK × WHITE</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             INFO CARD
+        ====================================== -->
+
+        <section class="info-section section-spacing" id="info">
+
+            <div class="section-heading">
+
+                <span class="section-number">01 / INTRODUCTION</span>
+
+                <h2>
+                    THE PERSON
+                    <span>BEHIND MZNP.</span>
+                </h2>
+
+            </div>
+
+            <div class="content info-card tilt-card">
+
+                <div class="side-text">
+                    INFO CARD
+                </div>
+
+                <div class="img">
+
+                    <img
+                        src="profile.jpg"
+                        alt="Mazen"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="info">
+
+                    <span class="info-label">PERSONAL INFORMATION</span>
+
+                    <p class="name">
+                        <span>Name</span>
+                        "Mazen"
+                    </p>
+
+                    <p class="nickname">
+                        <span>Nickname</span>
+                        "MZNP"
+                    </p>
+
+                    <p class="age">
+                        <span>Age</span>
+                        "16"
+                    </p>
+
+                    <div class="info-divider"></div>
+
+                    <p class="info-role">
+                        Front-End Developer
+                        <br>
+                        Python Developer
+                    </p>
+
+                </div>
+
+                <div class="card-index">MZNP / 001</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             EXPERIENCE
+        ====================================== -->
+
+        <section class="experience-section section-spacing" id="experience">
+
+            <div class="section-heading">
+
+                <span class="section-number">02 / WHAT I DO</span>
+
+                <h2>
+                    MY
+                    <span>EXPERIENCE.</span>
+                </h2>
+
+                <p>
+                    The things I enjoy building.
+                </p>
+
+            </div>
+
+            <div class="experience experience-card tilt-card">
+
+                <div class="side-text">
+                    EXPERIENCE
+                </div>
+
+                <div class="experience-info">
+
+                    <!-- Front-End -->
+                    <button
+                        class="experience-item interactive-card"
+                        type="button"
+                        data-detail="frontend"
+                        aria-label="Explore Front-End Developer details"
+                    >
+
+                        <div class="experience-icon">
+                            <img
+                                src="tag.jpg"
+                                alt="Front-End"
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <div class="experience-item-text">
+
+                            <span class="experience-category">
+                                DEVELOPMENT / 01
+                            </span>
+
+                            <p>Front-End Developer</p>
+
+                        </div>
+
+                        <span class="card-arrow">↗</span>
+
+                    </button>
+
+
+                    <!-- Python -->
+                    <button
+                        class="experience-item interactive-card"
+                        type="button"
+                        data-detail="python"
+                        aria-label="Explore Python Developer details"
+                    >
+
+                        <div class="experience-icon">
+
+                            <img
+                                src="python.jpg"
+                                alt="Python"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="experience-item-text">
+
+                            <span class="experience-category">
+                                DEVELOPMENT / 02
+                            </span>
+
+                            <p>Python Developer</p>
+
+                        </div>
+
+                        <span class="card-arrow">↗</span>
+
+                    </button>
+
+                </div>
+
+                <div class="card-index">MZNP / 002</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             LANGUAGES
+        ====================================== -->
+
+        <section class="languages-section section-spacing" id="languages">
+
+            <div class="section-heading">
+
+                <span class="section-number">03 / MY TOOLKIT</span>
+
+                <h2>
+                    THE
+                    <span>LANGUAGES.</span>
+                </h2>
+
+                <p>
+                    Every skill starts somewhere.
+                </p>
+
+            </div>
+
+            <div class="languages languages-card tilt-card">
+
+                <div class="side-text">
+                    LANGUAGES
+                </div>
+
+                <div class="languages-info">
+
+                    <!-- HTML -->
+                    <button
+                        class="language-item interactive-card"
+                        type="button"
+                        data-detail="html"
+                        aria-label="HTML details"
+                    >
+
+                        <div class="language-icon">
+
+                            <svg viewBox="0 0 100 100" role="img" aria-label="HTML5">
+                                <path
+                                    d="M15 8H85L79 80L50 92L21 80Z"
+                                    fill="none"
+                                    stroke="white"
+                                    stroke-width="6"
+                                    stroke-linejoin="round"
+                                />
+                                <path
+                                    d="M30 29H72L70 41H42L43 49H68L65 70L50 77L35 71L34 59H46L47 63L51 65L55 63L56 59H33Z"
+                                    fill="white"
+                                />
+                            </svg>
+
+                        </div>
+
+                        <span>HTML</span>
+
+                        <span class="language-index">01</span>
+
+                    </button>
+
+
+                    <!-- CSS -->
+                    <button
+                        class="language-item interactive-card"
+                        type="button"
+                        data-detail="css"
+                        aria-label="CSS details"
+                    >
+
+                        <div class="language-icon">
+
+                            <svg viewBox="0 0 100 100" role="img" aria-label="CSS3">
+                                <path
+                                    d="M15 8H85L79 80L50 92L21 80Z"
+                                    fill="none"
+                                    stroke="white"
+                                    stroke-width="6"
+                                    stroke-linejoin="round"
+                                />
+                                <path
+                                    d="M29 28H73L72 39H43L42 47H70L67 69L50 77L33 70L32 59H44L45 63L51 65L56 63L57 58H31Z"
+                                    fill="white"
+                                />
+                            </svg>
+
+                        </div>
+
+                        <span>CSS</span>
+
+                        <span class="language-index">02</span>
+
+                    </button>
+
+
+                    <!-- JavaScript -->
+                    <button
+                        class="language-item interactive-card"
+                        type="button"
+                        data-detail="javascript"
+                        aria-label="JavaScript details"
+                    >
+
+                        <div class="language-icon">
+
+                            <svg viewBox="0 0 100 100" role="img" aria-label="JavaScript">
+                                <rect
+                                    x="8"
+                                    y="8"
+                                    width="84"
+                                    height="84"
+                                    rx="12"
+                                    fill="none"
+                                    stroke="white"
+                                    stroke-width="5"
+                                />
+                                <path
+                                    d="M42 31V63C42 74 36 80 26 80C21 80 17 78 14 75L20 66C22 68 24 69 27 69C31 69 33 67 33 62V31Z"
+                                    fill="white"
+                                />
+                                <path
+                                    d="M53 65C57 69 61 71 66 71C70 71 72 69 72 66C72 62 68 61 62 58C54 55 49 51 49 43C49 34 56 28 66 28C73 28 79 31 83 36L76 43C73 40 70 38 66 38C63 38 61 40 61 42C61 45 64 47 70 49C80 53 85 57 85 66C85 76 78 82 66 82C57 82 50 78 46 72Z"
+                                    fill="white"
+                                />
+                            </svg>
+
+                        </div>
+
+                        <span>JAVASCRIPT</span>
+
+                        <span class="language-index">03</span>
+
+                    </button>
+
+
+                    <!-- Python -->
+                    <button
+                        class="language-item interactive-card"
+                        type="button"
+                        data-detail="python"
+                        aria-label="Python details"
+                    >
+
+                        <div class="language-icon">
+
+                            <svg viewBox="0 0 100 100" role="img" aria-label="Python">
+                                <path
+                                    d="M48 10C34 10 28 17 28 28V42H58V48H23C12 48 8 56 8 68C8 80 15 87 28 87H39V73C39 63 46 56 56 56H72C83 56 90 48 90 37V29C90 17 82 10 70 10Z"
+                                    fill="white"
+                                />
+                                <circle cx="60" cy="24" r="4" fill="black"/>
+                                <path
+                                    d="M52 90C66 90 72 83 72 72V58H42V52H77C88 52 92 44 92 32C92 20 85 13 72 13H61V27C61 37 54 44 44 44H28C17 44 10 52 10 63V71C10 83 18 90 30 90Z"
+                                    fill="white"
+                                    opacity=".9"
+                                />
+                                <circle cx="40" cy="76" r="4" fill="black"/>
+                            </svg>
+
+                        </div>
+
+                        <span>PYTHON</span>
+
+                        <span class="language-index">04</span>
+
+                    </button>
+
+                </div>
+
+                <div class="card-index">MZNP / 003</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             JOURNEY
+        ====================================== -->
+
+        <section class="journey-section section-spacing" id="journey">
+
+            <div class="section-heading">
+
+                <span class="section-number">04 / THE PROCESS</span>
+
+                <h2>
+                    MY
+                    <span>JOURNEY.</span>
+                </h2>
+
+                <p>
+                    Every step brought me closer.
+                </p>
+
+            </div>
+
+            <div class="journey journey-card">
+
+                <div class="side-text">
+                    JOURNEY
+                </div>
+
+                <div class="journey-content">
+
+                    <div class="journey-line">
+                        <div class="journey-line-progress"></div>
+                    </div>
+
+
+                    <!-- Python -->
+                    <article class="journey-item" data-journey="python">
+
+                        <div class="journey-dot"></div>
+
+                        <div class="journey-text">
+
+                            <span class="journey-number">01 / START</span>
+
+                            <h3>Python</h3>
+
+                            <p>
+                                Started my programming journey with Python.
+                            </p>
+
+                        </div>
+
+                        <div class="journey-depth-label">01</div>
+
+                    </article>
+
+
+                    <!-- HTML -->
+                    <article class="journey-item" data-journey="html">
+
+                        <div class="journey-dot"></div>
+
+                        <div class="journey-text">
+
+                            <span class="journey-number">02 / STRUCTURE</span>
+
+                            <h3>HTML</h3>
+
+                            <p>
+                                Started learning how to build websites.
+                            </p>
+
+                        </div>
+
+                        <div class="journey-depth-label">02</div>
+
+                    </article>
+
+
+                    <!-- CSS -->
+                    <article class="journey-item" data-journey="css">
+
+                        <div class="journey-dot"></div>
+
+                        <div class="journey-text">
+
+                            <span class="journey-number">03 / DESIGN</span>
+
+                            <h3>CSS</h3>
+
+                            <p>
+                                Started designing and styling my websites.
+                            </p>
+
+                        </div>
+
+                        <div class="journey-depth-label">03</div>
+
+                    </article>
+
+
+                    <!-- JavaScript -->
+                    <article class="journey-item" data-journey="javascript">
+
+                        <div class="journey-dot"></div>
+
+                        <div class="journey-text">
+
+                            <span class="journey-number">04 / COMPLETED</span>
+
+                            <h3>JavaScript</h3>
+
+                            <p>
+                                Learned JavaScript and now exploring JavaScript frameworks
+                                to build more interactive web experiences.
+                            </p>
+
+                        </div>
+
+                        <div class="journey-depth-label">04</div>
+
+                    </article>
+
+
+                    <!-- Thanks -->
+                    <div class="journey-thanks">
+
+                        <span class="thanks-label">SPECIAL THANKS</span>
+
+                        <p>
+                            Thanks to
+
+                            <a
+                                href="https://www.youtube.com/@AbdelrahmanGamal"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Abdelrahman Gamal
+                            </a>
+
+                            My Teacher.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             WHY ME
+        ====================================== -->
+
+        <section class="why-section section-spacing" id="whyMe">
+
+            <div class="section-heading">
+
+                <span class="section-number">05 / THE DIFFERENCE</span>
+
+                <h2>
+                    WHY
+                    <span>CHOOSE ME?</span>
+                </h2>
+
+            </div>
+
+            <div class="why-me">
+
+                <div class="side-text">
+                    WHY ME?
+                </div>
+
+                <div class="why-content">
+
+                    <p class="why-main">
+                        Because I'm trying to create distinctive projects and
+                        websites that stand out among the many websites and
+                        styles today, while keeping prices affordable.
+                    </p>
+
+                    <p class="why-price">
+                        Prices start from
+                        <span>100–150 EGP</span>
+                        and go up to
+                        <span>500 EGP.</span>
+                    </p>
+
+                    <p class="why-highlight">
+                        (I want to make you stand out.)
+                    </p>
+
+                    <div class="why-divider"></div>
+
+                    <p class="why-ending">
+                        This portfolio is just a simple project to introduce
+                        myself and nothing more. But in the future, your website
+                        will be my opportunity to make you stand out even more.
+                    </p>
+
+                    <p class="why-final">
+                        LET'S CREATE SOMETHING DIFFERENT.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CONTACT
+        ====================================== -->
+
+        <section class="about-section section-spacing" id="about">
+
+            <div class="section-heading">
+
+                <span class="section-number">06 / GET IN TOUCH</span>
+
+                <h2>
+                    LET'S
+                    <span>CONNECT.</span>
+                </h2>
+
+                <p>
+                    Have an idea? Let's make it real.
+                </p>
+
+            </div>
+
+            <div class="about contact-card">
+
+                <div class="side-text">
+                    CONTACT
+                </div>
+
+                <div class="about-content">
+
+                    <span class="contact-label">
+                        OPEN FOR BUSINESS
+                    </span>
+
+                    <h2>Send for business.</h2>
+
+                    <p class="contact-description">
+                        Find me on Instagram.
+                    </p>
+
+                    <div class="socials">
+
+                        <!-- Instagram -->
+                        <a
+                            href="https://www.instagram.com/rezkmazenn/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="social-item magnetic"
+                            aria-label="Visit MZNP Instagram"
+                        >
+
+                            <div class="social-icon">
+
+                                <img
+                                    src="INSTAGRAM.jpg"
+                                    alt="Instagram"
+                                    loading="lazy"
+                                >
+
+                            </div>
+
+                            <div class="social-text">
+
+                                <span class="social-platform">
+                                    INSTAGRAM
+                                </span>
+
+                                <span>@rezkmazenn</span>
+
+                            </div>
+
+                            <span class="social-arrow">↗</span>
+
+                        </a>
+
+
+                        <!-- Discord: Currently unavailable -->
+                        <div
+                            class="social-item social-disabled"
+                            aria-disabled="true"
+                            title="Discord is not available now"
+                        >
+
+                            <div class="social-icon">
+
+                                <img
+                                    src="Discord.jpg"
+                                    alt="Discord"
+                                    loading="lazy"
+                                >
+
+                            </div>
+
+                            <div class="social-text">
+
+                                <span class="social-platform">
+                                    DISCORD
+                                </span>
+
+                                <span>Not available now</span>
+
+                            </div>
+
+                            <span class="social-status">
+                                UNAVAILABLE
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card-index">MZNP / 006</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+        <footer class="footer">
+
+            <div class="footer-top">
+
+                <a href="#home" class="footer-logo">
+                    MZNP<span>.</span>
+                </a>
+
+                <p>
+                    LIGHT IN THE DARK.
+                </p>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <span>© 2026 MZNP. ALL RIGHTS RESERVED.</span>
+
+                <a href="#home">
+                    BACK TO TOP ↑
+                </a>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <!-- =========================================
+         FULLSCREEN DETAIL VIEW
+    ========================================== -->
+
+    <div
+        class="detail-overlay"
+        id="detailOverlay"
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="detailTitle"
+    >
+
+        <div class="detail-background"></div>
+
+        <button
+            class="detail-close"
+            id="detailClose"
+            type="button"
+            aria-label="Close details"
+        >
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="detail-content">
+
+            <span class="detail-number" id="detailNumber">
+                01 / DETAILS
+            </span>
+
+            <h2 id="detailTitle">
+                DETAILS
+            </h2>
+
+            <div class="detail-divider"></div>
+
+            <p id="detailDescription"></p>
+
+            <span class="detail-footer">
+                MZNP — LIGHT IN THE DARK
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         PAGE TRANSITION
+    ========================================== -->
+
+    <div class="page-transition" id="pageTransition">
+
+        <span>MZNP.</span>
+
+    </div>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            /* =====================================
+               GENERAL SETTINGS
+            ====================================== */
+
+            const isMobile = window.matchMedia(
+                "(max-width: 768px)"
+            ).matches;
+
+            const reducedMotion = false; // always animate
+
+
+            /* =====================================
+               PARTICLE INTRO (plain canvas)
+               dots → MZNP → Enter → scatter → website
+            ====================================== */
+
+            (() => {
+                const screen = document.getElementById("introScreen");
+
+                // Coming back from the projects page: don't replay it.
+                if (location.hash === "#nointro") {
+                    history.replaceState(null, "", location.pathname);
+                    screen.remove();
+                    return;
+                }
+
+                const canvas = screen.querySelector("canvas");
+                const ctx = canvas.getContext("2d");
+                const enter = document.getElementById("enterButton");
+                const COUNT = isMobile ? 3000 : 6000;
+                // Brightness map of profile.jpg (0-9), so dots can draw the photo
+                const PHOTO = "000000000000000000000000000000000000000000000000,000000000000000000000000000000000000000000000000,000000000000000000000000000000000000000000000000,000000000000000000000000000000000000000000000000,000000000000000000000000000000000000000000000000,000000000000000000000000000000000000000000000000,000000000000000000000000000000000000000000000000,000000000000000000000000000000000000000000000000,000000000000000000000000000000000000000000000000,000000000000000000000000000000000000000000000000,000000000000000000000000000000000000000000000000,000000000000000000000012221124420000000000000000,000000000000000000001345655568740000000000000000,000000000000000000025678888899851000000000000000,000000000000000000058899999999852000000000000000,000000000000000000079999999999853000000000000000,000000000000122221289999999999863000000000000000,000000000001577665699999999999964000000000000000,000000000005999999999999999999974200000000000000,000000000007999999999999999999987421111100000000,000000000008999999999999999999999876665200000000,000000000005999999999866778889999887642000000000,000000000000699999999766666666553110000000000000,000000000000036777788666666666541000000000000000,000000000000000012466666666666641000000000000000,000000000000000000014566777666640000000000000000,000000000000000000002566777766520000000000000000,000000000000000000003567777766410000000000000000,000000000000000000235677777766300000000000000000,000000000000000002656788877765200000000000000000,000000000000000015787999998764000000000000000000,000000000000001246899999999874100000000000000000,000000000000123578999999999996310000000000000000,000000000002346899999999999998432100000000000000,000000000023578999999999999999654321000000000000,000000000246899999999999999999986542000000000000,000000001479999999999999999999999764100000000000,000000004799999999999999999999999986300000000000,000000016999999999999999999999999997410000000000,000000038999999999999999999999999999630000000000,000000049999999999999999999999999999751000000000,000000059999999999999999999999999999863000000000,000000079999999999999999999999999999974000000000,000000189999999999999999999999999999974000000000,000000278888788999999999999999999999985000000000,000000388987788899999999999999999999985100000000,000000399999999999999999999999999999986200000000,000000499999999999999999999999999999996300000000,000000699999999999999999999999999999997410000000,000000799999999999999999999999999999997520000000,000001899999999999999999999999999999997530000000,000002999999999999999999999999999999997531000000,000003999999999999999999999999999999997542000000,000005999999999999999999999999999999987542000000,000005999999999999999999999999999999987643100000,000006999999999999999999999999999999987653100000,000006999999999999999999999999999999987654200000,000007999999999999999999999999999999986554200000,000117999999999999999999999999999999986665200000,001118999999999999999999999999999999986665200000".split(",");
+                let w, h, dots = [], phase = "gather", start = performance.now(), mx = 0, my = 0, frame;
+
+                history.scrollRestoration = "manual";
+                scrollTo(0, 0);
+                document.body.style.overflow = "hidden";
+
+                const random = () => ({
+                    x: (Math.random() - 0.5) * w * 1.6,
+                    y: (Math.random() - 0.5) * h * 1.6,
+                    z: Math.random() * 700 - 150
+                });
+
+                function newCanvas() {
+                    const c = document.createElement("canvas");
+                    c.width = w;
+                    c.height = h;
+                    return c.getContext("2d", { willReadFrequently: true });
+                }
+
+                // Turn everything drawn on a canvas into points.
+                function sample(t, gap) {
+                    const data = t.getImageData(0, 0, w, h).data;
+                    const points = [];
+                    for (let y = 0; y < h; y += gap)
+                        for (let x = 0; x < w; x += gap)
+                            if (data[(y * w + x) * 4 + 3] > 90)
+                                points.push({ x: x - w / 2, y: y - h / 2, z: 0 });
+                    return points;
+                }
+
+                function wordPoints() {
+                    const t = newCanvas();
+                    t.font = `900 ${Math.min(w * (isMobile ? 0.26 : 0.22), 280)}px Arial Black, Arial`;
+                    t.textAlign = "center";
+                    t.textBaseline = "middle";
+                    t.fillText("MZNP", w / 2, h * 0.45);
+                    return sample(t, isMobile ? 2 : 3);
+                }
+
+                // Draw the real page elements (where they are right now).
+                function pagePoints() {
+                    const t = newCanvas();
+                    t.textBaseline = "middle";
+                    t.lineWidth = 3;
+
+                    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                    const range = document.createRange();
+                    let node;
+                    while ((node = walker.nextNode())) {
+                        const el = node.parentElement;
+                        if (el.closest("#introScreen, script, .hero-background-text, #detailOverlay, #pageTransition")) continue;
+                        const css = getComputedStyle(el);
+                        for (const m of node.textContent.matchAll(/\S+/g)) {
+                            range.setStart(node, m.index);
+                            range.setEnd(node, m.index + m[0].length);
+                            const r = range.getBoundingClientRect();
+                            if (!r.width || r.top > h || r.bottom < 0) continue;
+                            t.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
+                            t.letterSpacing = css.letterSpacing === "normal" ? "0px" : css.letterSpacing;
+                            const word = css.textTransform === "uppercase" ? m[0].toUpperCase() : m[0];
+                            t.fillText(word, r.left, r.top + r.height / 2);
+                        }
+                    }
+
+                    document.querySelectorAll(".navbar, .hero-cta, .hero-image-frame").forEach(el => {
+                        const r = el.getBoundingClientRect();
+                        t.beginPath();
+                        t.roundRect(r.left, r.top, r.width, r.height, Math.min(parseFloat(getComputedStyle(el).borderRadius) || 0, r.height / 2));
+                        t.stroke();
+                    });
+
+                    const r = document.querySelector(".hero-image").getBoundingClientRect();
+                    const cw = r.width / PHOTO[0].length, ch = r.height / PHOTO.length;
+                    PHOTO.forEach((row, y) => [...row].forEach((v, x) => {
+                        const size = v / 9;
+                        if (v > 2) t.fillRect(r.left + x * cw, r.top + y * ch, cw * size, ch * size);
+                    }));
+
+                    return sample(t, 3);
+                }
+
+                // Send every dot from where it is now to a new target.
+                function go(name, targets) {
+                    phase = name;
+                    start = performance.now();
+                    dots.forEach((d, i) => {
+                        d.from = { ...d.now };
+                        d.to = targets ? targets[Math.floor(i * targets.length / COUNT)] : random();
+                        d.delay = Math.random() * 300;
+                    });
+                }
+
+                function draw(time) {
+                    const length = { gather: 2600, scatter: 800, build: 1500 }[phase];
+                    const passed = time - start;
+
+                    // 3D sway only while the word is on screen
+                    let sway = phase === "gather" ? 1 : phase === "scatter" ? Math.max(0, 1 - passed / 800) : 0;
+                    const ry = sway * (Math.sin(time / 900) * 0.25 + mx * 0.45);
+                    const rx = sway * my * 0.25;
+
+                    ctx.clearRect(0, 0, w, h);
+                    ctx.fillStyle = "#fff";
+                    const size = isMobile ? 1.6 : 2.1;
+
+                    for (const d of dots) {
+                        let p = Math.min(Math.max((passed - d.delay) / length, 0), 1);
+                        p = 1 - Math.pow(1 - p, 3); // ease out
+                        for (const k of ["x", "y", "z"]) d.now[k] = d.from[k] + (d.to[k] - d.from[k]) * p;
+
+                        const { x, y, z } = d.now;
+                        const x2 = x * Math.cos(ry) + z * Math.sin(ry);
+                        const z1 = z * Math.cos(ry) - x * Math.sin(ry);
+                        const y2 = y * Math.cos(rx) - z1 * Math.sin(rx);
+                        const s = 600 / (600 + y * Math.sin(rx) + z1 * Math.cos(rx));
+                        if (s > 0) ctx.fillRect(w / 2 + x2 * s, h / 2 + y2 * s, size * s, size * s);
+                    }
+
+                    if (phase === "gather" && passed > 3000) enter.classList.add("is-visible");
+                    if (phase === "scatter" && passed > 900) go("build", pagePoints().sort(() => Math.random() - 0.5));
+                    if (phase === "build" && passed > 2000 && !screen.classList.contains("intro-hidden")) {
+                        screen.classList.add("intro-hidden"); // dots fade into the real page
+                        document.body.classList.add("intro-complete");
+                        setTimeout(() => { cancelAnimationFrame(frame); screen.remove(); }, 1100);
+                    }
+                    frame = requestAnimationFrame(draw);
+                }
+
+                function size() {
+                    w = canvas.width = canvas.clientWidth;
+                    h = canvas.height = canvas.clientHeight;
+                }
+
+                size();
+                dots = Array.from({ length: COUNT }, () => ({ now: random() }));
+                go("gather", wordPoints());
+                frame = requestAnimationFrame(draw);
+
+                addEventListener("resize", () => {
+                    if (phase !== "gather" || !screen.isConnected) return;
+                    size();
+                    const t = wordPoints();
+                    dots.forEach((d, i) => d.to = t[Math.floor(i * t.length / COUNT)]);
+                });
+                screen.addEventListener("pointermove", e => {
+                    mx = e.clientX / w - 0.5;
+                    my = e.clientY / h - 0.5;
+                });
+                ["wheel", "touchmove"].forEach(n => screen.addEventListener(n, e => e.preventDefault(), { passive: false }));
+
+                enter.addEventListener("click", () => {
+                    if (phase !== "gather") return;
+                    enter.style.display = "none";
+                    document.body.style.overflow = ""; // measure the page with its scrollbar
+                    size();
+                    go("scatter");
+                });
+            })();
+
+
+            /* =====================================
+               EXPERIENCE AND LANGUAGE DETAILS
+            ====================================== */
+
+            const detailOverlay = document.getElementById("detailOverlay");
+
+            const detailClose = document.getElementById("detailClose");
+
+            const detailTitle = document.getElementById("detailTitle");
+
+            const detailDescription =
+                document.getElementById("detailDescription");
+
+            const detailNumber = document.getElementById("detailNumber");
+
+
+            const details = {
+
+                frontend: {
+
+                    title: "Front-End Developer",
+
+                    number: "01 / EXPERIENCE",
+
+                    description:
+                        "Front-End Development. Building websites and working with HTML and CSS to create and style web experiences."
+
+                },
+
+                python: {
+
+                    title: "Python Developer",
+
+                    number: "02 / EXPERIENCE",
+
+                    description:
+                        "Python Development. Programming with Python and exploring different ways to build projects."
+
+                },
+
+                html: {
+
+                    title: "HTML",
+
+                    number: "01 / LANGUAGE",
+
+                    description:
+                        "HTML is part of my web development journey. I started learning how to build websites using HTML."
+
+                },
+
+                css: {
+
+                    title: "CSS",
+
+                    number: "02 / LANGUAGE",
+
+                    description:
+                        "CSS is part of my web development journey. I started designing and styling my websites using CSS."
+
+                },
+
+                javascript: {
+
+                    title: "JavaScript",
+
+                    number: "03 / LANGUAGE",
+
+                    description:
+                        "I have learned JavaScript and I am now exploring JavaScript frameworks to build more interactive and dynamic web experiences."
+
+                }
+
+            };
+
+
+            let previousFocus = null;
+
+
+            function openDetails(key) {
+
+                const item = details[key];
+
+                if (!item) return;
+
+
+                previousFocus = document.activeElement;
+
+
+                detailTitle.textContent = item.title;
+
+                detailNumber.textContent = item.number;
+
+                detailDescription.textContent = item.description;
+
+
+                detailOverlay.classList.add("detail-open");
+
+                detailOverlay.setAttribute("aria-hidden", "false");
+
+                document.body.classList.add("modal-active");
+
+
+                if (!reducedMotion && window.gsap) {
+
+                    gsap.fromTo(
+                        ".detail-content",
+                        {
+                            opacity: 0,
+                            y: 50,
+                            scale: 0.96
+                        },
+                        {
+                            opacity: 1,
+                            y: 0,
+                            scale: 1,
+                            duration: 0.65,
+                            ease: "power3.out"
+                        }
+                    );
+
+                }
+
+
+                history.pushState(
+                    { mznpDetail: true },
+                    ""
+                );
+
+
+                detailClose.focus();
+
+            }
+
+
+            function closeDetails(fromHistory = false) {
+
+                if (
+                    !detailOverlay.classList.contains("detail-open")
+                ) {
+
+                    return;
+
+                }
+
+
+                detailOverlay.classList.remove("detail-open");
+
+                detailOverlay.setAttribute("aria-hidden", "true");
+
+                document.body.classList.remove("modal-active");
+
+
+                if (
+                    !fromHistory &&
+                    history.state &&
+                    history.state.mznpDetail
+                ) {
+
+                    history.back();
+
+                }
+
+
+                if (previousFocus) {
+
+                    previousFocus.focus();
+
+                }
+
+            }
+
+
+            document.querySelectorAll("[data-detail]").forEach(card => {
+
+                card.addEventListener("click", () => {
+
+                    openDetails(card.dataset.detail);
+
+                });
+
+            });
+
+
+            detailClose.addEventListener(
+                "click",
+                () => closeDetails()
+            );
+
+
+            detailOverlay.addEventListener("click", event => {
+
+                if (event.target === detailOverlay) {
+
+                    closeDetails();
+
+                }
+
+            });
+
+
+            document.addEventListener("keydown", event => {
+
+                if (
+                    event.key === "Escape" &&
+                    detailOverlay.classList.contains("detail-open")
+                ) {
+
+                    closeDetails();
+
+                }
+
+            });
+
+
+            window.addEventListener("popstate", () => {
+
+                if (
+                    detailOverlay.classList.contains("detail-open")
+                ) {
+
+                    closeDetails(true);
+
+                }
+
+            });
+
+
+            /* =====================================
+               CURSOR GLOW
+               Disabled on touch devices.
+            ====================================== */
+
+            const cursorGlow = document.getElementById("cursorGlow");
+
+            const ambientLight = document.getElementById("ambientLight");
+
+            const hasFinePointer = window.matchMedia(
+                "(hover: hover) and (pointer: fine)"
+            ).matches;
+
+
+            if (hasFinePointer && !reducedMotion) {
+
+                let mouseX = window.innerWidth / 2;
+
+                let mouseY = window.innerHeight / 2;
+
+                let currentX = mouseX;
+
+                let currentY = mouseY;
+
+
+                document.addEventListener(
+                    "pointermove",
+                    event => {
+
+                        mouseX = event.clientX;
+
+                        mouseY = event.clientY;
+
+                        ambientLight.style.setProperty(
+                            "--light-x",
+                            `${mouseX}px`
+                        );
+
+                        ambientLight.style.setProperty(
+                            "--light-y",
+                            `${mouseY}px`
+                        );
+
+                    },
+                    { passive: true }
+                );
+
+
+                function animateCursor() {
+
+                    currentX += (mouseX - currentX) * 0.13;
+
+                    currentY += (mouseY - currentY) * 0.13;
+
+
+                    cursorGlow.style.left = `${currentX}px`;
+
+                    cursorGlow.style.top = `${currentY}px`;
+
+
+                    requestAnimationFrame(animateCursor);
+
+                }
+
+
+                animateCursor();
+
+
+                document.querySelectorAll(
+                    "a, button, .magnetic"
+                ).forEach(element => {
+
+                    element.addEventListener("mouseenter", () => {
+
+                        cursorGlow.classList.add("cursor-hover");
+
+                    });
+
+
+                    element.addEventListener("mouseleave", () => {
+
+                        cursorGlow.classList.remove("cursor-hover");
+
+                    });
+
+                });
+
+            } else {
+
+                cursorGlow.style.display = "none";
+
+            }
+
+
+            /* =====================================
+               3D TILT CARDS
+            ====================================== */
+
+            if (hasFinePointer && !reducedMotion) {
+
+                document.querySelectorAll(".tilt-card").forEach(card => {
+
+                    card.addEventListener("pointermove", event => {
+
+                        const rect = card.getBoundingClientRect();
+
+                        const x = event.clientX - rect.left;
+
+                        const y = event.clientY - rect.top;
+
+
+                        const centerX = rect.width / 2;
+
+                        const centerY = rect.height / 2;
+
+
+                        const rotateY = (
+                            (x - centerX) / centerX
+                        ) * 5;
+
+
+                        const rotateX = (
+                            (centerY - y) / centerY
+                        ) * 5;
+
+
+                        card.style.transform =
+                            `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+                    });
+
+
+                    card.addEventListener("pointerleave", () => {
+
+                        card.style.transform =
+                            "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+
+                    });
+
+                });
+
+            }
+
+
+            /* =====================================
+               MAGNETIC BUTTONS
+            ====================================== */
+
+            if (hasFinePointer && !reducedMotion) {
+
+                document.querySelectorAll(".magnetic").forEach(button => {
+
+                    button.addEventListener("pointermove", event => {
+
+                        const rect = button.getBoundingClientRect();
+
+                        const x =
+                            event.clientX - rect.left - rect.width / 2;
+
+                        const y =
+                            event.clientY - rect.top - rect.height / 2;
+
+
+                        button.style.transform =
+                            `translate(${x * 0.12}px, ${y * 0.12}px)`;
+
+                    });
+
+
+                    button.addEventListener("pointerleave", () => {
+
+                        button.style.transform = "";
+
+                    });
+
+                });
+
+            }
+
+
+            /* =====================================
+               SCROLL ANIMATIONS
+               GSAP is optional: content remains
+               visible if the CDN fails.
+            ====================================== */
+
+            if (
+                window.gsap &&
+                window.ScrollTrigger &&
+                !reducedMotion
+            ) {
+
+                gsap.registerPlugin(ScrollTrigger);
+
+
+                /* Reveal sections. */
+
+                gsap.utils.toArray(".section-heading").forEach(heading => {
+
+                    gsap.from(heading, {
+
+                        y: 60,
+
+                        opacity: 0,
+
+                        duration: 1,
+
+                        ease: "power3.out",
+
+                        scrollTrigger: {
+
+                            trigger: heading,
+
+                            start: "top 85%",
+
+                            once: true
+
+                        }
+
+                    });
+
+                });
+
+
+                /* Hero animation. */
+
+                gsap.from(".hero-intro > *", {
+
+                    y: 45,
+
+                    opacity: 0,
+
+                    duration: 1,
+
+                    stagger: 0.16,
+
+                    ease: "power3.out",
+
+                    delay: 0.2
+
+                });
+
+
+                gsap.from(".hero-image-frame", {
+
+                    scale: 0.9,
+
+                    opacity: 0,
+
+                    duration: 1.5,
+
+                    ease: "power3.out",
+
+                    delay: 0.3
+
+                });
+
+
+                /* Journey pinned depth sequence. */
+
+                const journeyItems = gsap.utils.toArray(
+                    ".journey-item"
+                );
+
+
+                if (!isMobile && journeyItems.length) {
+
+                    const journeyTimeline = gsap.timeline({
+
+                        scrollTrigger: {
+
+                            trigger: ".journey-card",
+
+                            start: "top top",
+
+                            end: "+=2200",
+
+                            scrub: 1,
+
+                            pin: true
+
+                        }
+
+                    });
+
+
+                    journeyItems.forEach((item, index) => {
+
+                        journeyTimeline.fromTo(
+                            item,
+                            {
+                                opacity: 0.2,
+                                scale: 0.85,
+                                z: -200,
+                                y: 60
+                            },
+                            {
+                                opacity: 1,
+                                scale: 1,
+                                z: 0,
+                                y: 0,
+                                duration: 1,
+                                ease: "none"
+                            },
+                            index
+                        );
+
+                    });
+
+
+                    journeyTimeline.fromTo(
+                        ".journey-line-progress",
+                        {
+                            height: "0%"
+                        },
+                        {
+                            height: "100%",
+                            duration: journeyItems.length,
+                            ease: "none"
+                        },
+                        0
+                    );
+
+
+                    journeyTimeline.fromTo(
+                        ".journey-thanks",
+                        {
+                            opacity: 0,
+                            y: 40
+                        },
+                        {
+                            opacity: 1,
+                            y: 0,
+                            duration: 1
+                        },
+                        journeyItems.length - 0.5
+                    );
+
+                } else {
+
+                    /* Mobile: simple scroll-based reveal. */
+
+                    journeyItems.forEach(item => {
+
+                        gsap.from(item, {
+
+                            y: 35,
+
+                            opacity: 0,
+
+                            duration: 0.8,
+
+                            scrollTrigger: {
+
+                                trigger: item,
+
+                                start: "top 85%",
+
+                                once: true
+
+                            }
+
+                        });
+
+                    });
+
+                }
+
+
+                /* Why Me: light up words individually. */
+
+                document.querySelectorAll(
+                    ".why-content p"
+                ).forEach(paragraph => {
+
+                    const originalText = paragraph.innerText;
+
+                    paragraph.innerHTML = "";
+
+
+                    originalText.split(" ").forEach(word => {
+
+                        const span = document.createElement("span");
+
+                        span.className = "why-word";
+
+                        span.textContent = word + " ";
+
+                        paragraph.appendChild(span);
+
+                    });
+
+
+                    gsap.fromTo(
+                        paragraph.querySelectorAll(".why-word"),
+                        {
+                            opacity: 0.22,
+                            filter: "blur(2px)"
+                        },
+                        {
+                            opacity: 1,
+                            filter: "blur(0px)",
+                            stagger: 0.035,
+                            ease: "none",
+                            scrollTrigger: {
+
+                                trigger: paragraph,
+
+                                start: "top 85%",
+
+                                end: "bottom 55%",
+
+                                scrub: true
+
+                            }
+
+                        }
+                    );
+
+                });
+
+
+                /* Hero image parallax. */
+
+                gsap.to(".hero-image", {
+
+                    y: 80,
+
+                    ease: "none",
+
+                    scrollTrigger: {
+
+                        trigger: ".hero-section",
+
+                        start: "top top",
+
+                        end: "bottom top",
+
+                        scrub: true
+
+                    }
+
+                });
+
+
+            }
+
+
+            /* =====================================
+               PAGE TRANSITION
+            ====================================== */
+
+            const transitionLinks = document.querySelectorAll(
+                ".page-transition-link"
+            );
+
+            const pageTransition = document.getElementById(
+                "pageTransition"
+            );
+
+
+            transitionLinks.forEach(link => {
+
+                link.addEventListener("click", event => {
+
+                    const destination = link.getAttribute("href");
+
+
+                    if (
+                        !destination ||
+                        destination.startsWith("#") ||
+                        event.ctrlKey ||
+                        event.metaKey ||
+                        event.shiftKey
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    event.preventDefault();
+
+
+                    if (reducedMotion) {
+
+                        window.location.href = destination;
+
+                        return;
+
+                    }
+
+
+                    pageTransition.classList.add("transition-active");
+
+
+                    if (window.gsap) {
+
+                        gsap.to(pageTransition, {
+
+                            opacity: 1,
+
+                            duration: 0.5,
+
+                            onComplete: () => {
+
+                                window.location.href = destination;
+
+                            }
+
+                        });
+
+                    } else {
+
+                        window.location.href = destination;
+
+                    }
+
+                });
+
+            });
+
+
+            /* =====================================
+               NAVBAR SCROLL STATE
+            ====================================== */
+
+            const navbar = document.getElementById("navbar");
+
+
+            window.addEventListener("scroll", () => {
+
+                navbar.classList.toggle(
+                    "navbar-scrolled",
+                    window.scrollY > 50
+                );
+
+            }, { passive: true });
+
+
+        });
+
+    </script>
+
+</body>
+</html>

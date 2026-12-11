@@ -1,0 +1,1123 @@
+
+/* =========================================
+   MZNP — PROJECTS PAGE
+   LIGHT IN THE DARK
+========================================= */
+
+
+/* =========================================
+   1. GOOGLE FONTS & ROOT
+========================================= */
+
+:root {
+
+    --black: #000000;
+    --white: #ffffff;
+
+    --gray: #999999;
+    --dark-gray: #222222;
+
+    --font-main: 'Space Grotesk', sans-serif;
+    --font-display: 'Syne', sans-serif;
+
+    --glow-small: 0 0 15px rgba(255, 255, 255, 0.35);
+    --glow-medium: 0 0 35px rgba(255, 255, 255, 0.3);
+    --glow-large: 0 0 70px rgba(255, 255, 255, 0.2);
+
+}
+
+
+/* =========================================
+   2. RESET
+========================================= */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+    background: var(--black);
+
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    background: var(--black);
+
+    color: var(--white);
+
+    font-family: var(--font-main);
+
+    -webkit-font-smoothing: antialiased;
+
+    text-rendering: optimizeLegibility;
+
+}
+
+
+a {
+
+    color: inherit;
+
+    text-decoration: none;
+
+}
+
+
+button {
+
+    font: inherit;
+
+}
+
+
+::selection {
+
+    color: var(--black);
+
+    background: var(--white);
+
+}
+
+
+/* =========================================
+   3. CUSTOM SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+
+    width: 5px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+    background: var(--black);
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background: #555;
+
+    border-radius: 10px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: var(--white);
+
+}
+
+
+/* =========================================
+   4. CURSOR GLOW
+========================================= */
+
+.cursor-glow {
+
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    width: 250px;
+    height: 250px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 999;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.10) 0%,
+        rgba(255, 255, 255, 0.045) 35%,
+        transparent 70%
+    );
+
+    filter: blur(8px);
+
+    transition:
+        width 0.3s ease,
+        height 0.3s ease,
+        opacity 0.3s ease;
+
+    opacity: 0.8;
+
+}
+
+
+.cursor-glow.cursor-hover {
+
+    width: 340px;
+
+    height: 340px;
+
+    opacity: 1;
+
+}
+
+
+/* =========================================
+   5. PAGE TRANSITION
+========================================= */
+
+.page-transition {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: var(--white);
+
+    z-index: 9999;
+
+    transform: scaleY(0);
+
+    transform-origin: bottom;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================
+   6. NAVBAR
+========================================= */
+
+.navbar {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 30px 8%;
+
+    z-index: 100;
+
+}
+
+
+.navbar nav {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    max-width: 1600px;
+
+    margin: auto;
+
+}
+
+
+.logo {
+
+    font-family: var(--font-display);
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+    letter-spacing: -2px;
+
+    transition: 0.3s ease;
+
+}
+
+
+.logo span {
+
+    color: var(--gray);
+
+}
+
+
+.logo:hover {
+
+    text-shadow: var(--glow-medium);
+
+}
+
+
+.navbar ul {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 42px;
+
+    list-style: none;
+
+}
+
+
+.navbar ul li a {
+
+    position: relative;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    color: #999;
+
+    transition: 0.3s ease;
+
+}
+
+
+.navbar ul li a::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -7px;
+
+    left: 0;
+
+    width: 0;
+
+    height: 1px;
+
+    background: var(--white);
+
+    transition: width 0.3s ease;
+
+}
+
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+
+    color: var(--white);
+
+}
+
+
+.navbar ul li a:hover::after,
+.navbar ul li a.active::after {
+
+    width: 100%;
+
+}
+
+
+/* =========================================
+   7. MAIN CONSTRUCTION SECTION
+========================================= */
+
+.construction {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100svh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background: var(--black);
+
+}
+
+
+/* =========================================
+   8. BACKGROUND ATMOSPHERE
+========================================= */
+
+.construction-background {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -2;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+}
+
+
+.background-glow {
+
+    position: absolute;
+
+    width: 650px;
+    height: 650px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(255, 255, 255, 0.035) 30%,
+        transparent 70%
+    );
+
+    filter: blur(55px);
+
+    animation: backgroundPulse 6s ease-in-out infinite alternate;
+
+}
+
+
+.background-grid {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 75px 75px;
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        black 0%,
+        transparent 75%
+    );
+
+    -webkit-mask-image: radial-gradient(
+        ellipse at center,
+        black 0%,
+        transparent 75%
+    );
+
+    opacity: 0.6;
+
+}
+
+
+@keyframes backgroundPulse {
+
+    from {
+
+        opacity: 0.55;
+
+        scale: 0.9;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        scale: 1.15;
+
+    }
+
+}
+
+
+/* =========================================
+   9. THREE.JS SCENE
+========================================= */
+
+.construction-scene {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+}
+
+
+#construction-canvas {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+}
+
+
+/* =========================================
+   10. MAIN CONTENT
+========================================= */
+
+.construction-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    max-width: 1100px;
+
+    padding: 150px 30px 70px;
+
+    margin: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+
+}
+
+
+/* =========================================
+   11. STATUS LABEL
+========================================= */
+
+.construction-label {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 11px 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 50px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
+
+    margin-bottom: 40px;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    color: #aaa;
+
+}
+
+
+.status-dot {
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--white);
+
+    box-shadow: 0 0 12px var(--white);
+
+    animation: statusBlink 1.5s ease-in-out infinite;
+
+}
+
+
+@keyframes statusBlink {
+
+    0%, 100% {
+
+        opacity: 1;
+
+        box-shadow: 0 0 12px white;
+
+    }
+
+    50% {
+
+        opacity: 0.3;
+
+        box-shadow: 0 0 3px white;
+
+    }
+
+}
+
+
+/* =========================================
+   12. MAIN TITLE
+========================================= */
+
+.construction-title {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    font-family: var(--font-display);
+
+    font-size: clamp(55px, 10vw, 125px);
+
+    font-weight: 800;
+
+    line-height: 0.95;
+
+    letter-spacing: -7px;
+
+    text-transform: uppercase;
+
+    color: var(--white);
+
+    text-shadow:
+
+        0 0 15px rgba(255, 255, 255, 0.12),
+
+        0 0 45px rgba(255, 255, 255, 0.1);
+
+}
+
+
+.construction-title > span {
+
+    font-size: 0.72em;
+
+    margin-top: 15px;
+
+    letter-spacing: -4px;
+
+}
+
+
+.title-dot {
+
+    color: #888;
+
+    text-shadow: var(--glow-large);
+
+}
+
+
+/* =========================================
+   13. DIVIDER
+========================================= */
+
+.construction-divider {
+
+    width: 160px;
+
+    height: 1px;
+
+    margin: 45px 0 30px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    overflow: hidden;
+
+}
+
+
+.construction-divider span {
+
+    display: block;
+
+    width: 45%;
+
+    height: 100%;
+
+    background: var(--white);
+
+    box-shadow: 0 0 15px white;
+
+    animation: dividerMove 3s ease-in-out infinite alternate;
+
+}
+
+
+@keyframes dividerMove {
+
+    from {
+
+        transform: translateX(-100%);
+
+    }
+
+    to {
+
+        transform: translateX(220%);
+
+    }
+
+}
+
+
+/* =========================================
+   14. DESCRIPTION
+========================================= */
+
+.construction-description {
+
+    color: #888;
+
+    font-size: 15px;
+
+    line-height: 2.1;
+
+    font-weight: 400;
+
+    letter-spacing: 0.5px;
+
+}
+
+
+/* =========================================
+   15. BACK HOME BUTTON
+========================================= */
+
+.back-home {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 45px;
+
+    padding: 17px 30px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    border-radius: 3px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    color: var(--white);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    overflow: hidden;
+
+    transition:
+
+        color 0.35s ease,
+
+        background 0.35s ease,
+
+        border-color 0.35s ease,
+
+        box-shadow 0.35s ease,
+
+        transform 0.35s ease;
+
+}
+
+
+.back-home::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: var(--white);
+
+    transform: translateY(101%);
+
+    transition: transform 0.35s ease;
+
+    z-index: -1;
+
+}
+
+
+.back-home:hover {
+
+    color: var(--black);
+
+    border-color: var(--white);
+
+    box-shadow: var(--glow-medium);
+
+    transform: translateY(-4px);
+
+}
+
+
+.back-home:hover::before {
+
+    transform: translateY(0);
+
+}
+
+
+.back-arrow {
+
+    font-size: 20px;
+
+    transition: transform 0.3s ease;
+
+}
+
+
+.back-home:hover .back-arrow {
+
+    transform: translateX(-5px);
+
+}
+
+
+/* =========================================
+   16. FOOTER
+========================================= */
+
+.construction-footer {
+
+    position: absolute;
+
+    bottom: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 25px 8%;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    color: #555;
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* =========================================
+   17. RESPONSIVE — TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+
+        padding: 25px 5%;
+
+    }
+
+
+    .construction-title {
+
+        font-size: clamp(60px, 11vw, 95px);
+
+        letter-spacing: -5px;
+
+    }
+
+
+    .construction-title > span {
+
+        letter-spacing: -3px;
+
+    }
+
+
+    .background-glow {
+
+        width: 500px;
+
+        height: 500px;
+
+    }
+
+}
+
+
+/* =========================================
+   18. RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+
+        padding: 23px 6%;
+
+    }
+
+
+    .logo {
+
+        font-size: 23px;
+
+    }
+
+
+    .navbar ul {
+
+        gap: 20px;
+
+    }
+
+
+    .navbar ul li a {
+
+        font-size: 11px;
+
+    }
+
+
+    .construction-content {
+
+        padding: 130px 18px 100px;
+
+    }
+
+
+    .construction-label {
+
+        padding: 10px 15px;
+
+        gap: 9px;
+
+        margin-bottom: 35px;
+
+        font-size: 8px;
+
+        letter-spacing: 2px;
+
+    }
+
+
+    .status-dot {
+
+        width: 6px;
+
+        height: 6px;
+
+    }
+
+
+    .construction-title {
+
+        font-size: clamp(48px, 12vw, 70px);
+
+        letter-spacing: -4px;
+
+    }
+
+
+    .construction-title > span {
+
+        font-size: 0.68em;
+
+        letter-spacing: -2px;
+
+        margin-top: 12px;
+
+    }
+
+
+    .construction-divider {
+
+        width: 110px;
+
+        margin: 35px 0 25px;
+
+    }
+
+
+    .construction-description {
+
+        font-size: 12px;
+
+        line-height: 2;
+
+    }
+
+
+    .back-home {
+
+        margin-top: 35px;
+
+        padding: 15px 23px;
+
+        font-size: 10px;
+
+    }
+
+
+    .construction-footer {
+
+        padding: 20px 6%;
+
+        font-size: 8px;
+
+        letter-spacing: 1px;
+
+    }
+
+
+    .background-glow {
+
+        width: 350px;
+
+        height: 350px;
+
+    }
+
+
+    .cursor-glow {
+
+        display: none;
+
+    }
+
+}
+
+
+/* =========================================
+   19. SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+    .construction-title {
+
+        font-size: 45px;
+
+        letter-spacing: -3px;
+
+    }
+
+
+    .construction-title > span {
+
+        font-size: 0.65em;
+
+        letter-spacing: -2px;
+
+    }
+
+
+    .navbar ul {
+
+        gap: 13px;
+
+    }
+
+
+    .construction-footer {
+
+        font-size: 7px;
+
+    }
+
+}
+
+
+/* =========================================
+   20. REDUCED MOTION
+========================================= */
+
+@media (max-width: 0px) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+
+    .cursor-glow {
+
+        display: none !important;
+
+    }
+
+}

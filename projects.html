@@ -1,0 +1,778 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#000000">
+
+    <title>MZNP | Projects</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Projects stylesheet -->
+    <link rel="stylesheet" href="projects.css">
+</head>
+
+<body class="projects-page">
+
+    <!-- =========================
+         PAGE TRANSITION
+    ========================== -->
+
+    <div class="page-transition" aria-hidden="true"></div>
+
+
+    <!-- =========================
+         CURSOR GLOW
+    ========================== -->
+
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="navbar">
+
+        <nav>
+
+            <a href="index.html#nointro" class="logo page-link">
+                MZNP<span>.</span>
+            </a>
+
+            <ul>
+
+                <li>
+                    <a href="index.html#nointro" class="page-link">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="projects.html" class="active">
+                        Projects
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN CONSTRUCTION SCENE
+    ========================== -->
+
+    <main class="construction">
+
+        <!-- Background atmosphere -->
+
+        <div class="construction-background">
+
+            <div class="background-glow"></div>
+
+            <div class="background-grid"></div>
+
+        </div>
+
+
+        <!-- Three.js Scene -->
+
+        <div class="construction-scene" id="construction-scene">
+
+            <canvas id="construction-canvas"
+                aria-label="Animated three-dimensional construction scene">
+            </canvas>
+
+        </div>
+
+
+        <!-- Main Content -->
+
+        <section class="construction-content">
+
+            <div class="construction-label">
+
+                <span class="status-dot"></span>
+
+                <span>STATUS: IN DEVELOPMENT</span>
+
+            </div>
+
+
+            <h1 class="construction-title">
+
+                UNDER
+
+                <span>CONSTRUCTION<span class="title-dot">.</span></span>
+
+            </h1>
+
+
+            <div class="construction-divider">
+
+                <span></span>
+
+            </div>
+
+
+            <p class="construction-description">
+
+                Something is being built in the dark.
+
+                <br>
+
+                Projects are currently being prepared.
+
+            </p>
+
+
+            <a href="index.html#nointro" class="back-home page-link">
+
+                <span class="back-arrow">←</span>
+
+                <span>BACK TO HOME</span>
+
+            </a>
+
+
+            <div class="construction-footer">
+
+                <span>MZNP © 2026</span>
+
+                <span>LIGHT IN THE DARK</span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         THREE.JS
+         Pinned CDN version
+    ========================== -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+
+    <!-- =========================
+         GSAP
+         Pinned CDN version
+    ========================== -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+
+    <!-- =========================
+         PROJECTS JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        /* =================================
+           ELEMENTS
+        ================================= */
+
+        const canvas = document.getElementById("construction-canvas");
+
+        const sceneContainer = document.getElementById("construction-scene");
+
+        const cursorGlow = document.querySelector(".cursor-glow");
+
+        const transition = document.querySelector(".page-transition");
+
+
+        /* =================================
+           REDUCED MOTION
+        ================================= */
+
+        const reducedMotion = false;
+
+
+        /* =================================
+           CURSOR GLOW
+        ================================= */
+
+        const isTouchDevice = window.matchMedia(
+            "(hover: none) and (pointer: coarse)"
+        ).matches;
+
+
+        if (!isTouchDevice && cursorGlow && !reducedMotion) {
+
+            let mouseX = window.innerWidth / 2;
+
+            let mouseY = window.innerHeight / 2;
+
+            let currentX = mouseX;
+
+            let currentY = mouseY;
+
+
+            document.addEventListener("mousemove", (event) => {
+
+                mouseX = event.clientX;
+
+                mouseY = event.clientY;
+
+            });
+
+
+            function animateCursor() {
+
+                currentX += (mouseX - currentX) * 0.15;
+
+                currentY += (mouseY - currentY) * 0.15;
+
+
+                cursorGlow.style.left = currentX + "px";
+
+                cursorGlow.style.top = currentY + "px";
+
+
+                requestAnimationFrame(animateCursor);
+
+            }
+
+
+            animateCursor();
+
+
+            document.querySelectorAll("a").forEach(link => {
+
+                link.addEventListener("mouseenter", () => {
+
+                    cursorGlow.classList.add("cursor-hover");
+
+                });
+
+
+                link.addEventListener("mouseleave", () => {
+
+                    cursorGlow.classList.remove("cursor-hover");
+
+                });
+
+            });
+
+        }
+
+
+        /* =================================
+           THREE.JS CONSTRUCTION SCENE
+        ================================= */
+
+        let renderer;
+
+        let scene;
+
+        let camera;
+
+        let mainGroup;
+
+        let animationFrame;
+
+        let isRendering = false;
+
+
+        function createScene() {
+
+            // If Three.js is unavailable,
+            // keep the normal HTML content visible.
+
+            if (!window.THREE || !canvas) {
+
+                console.warn("Three.js unavailable.");
+
+                return;
+
+            }
+
+
+            try {
+
+                /* SCENE */
+
+                scene = new THREE.Scene();
+
+
+                /* CAMERA */
+
+                camera = new THREE.PerspectiveCamera(
+                    45,
+                    sceneContainer.clientWidth / sceneContainer.clientHeight,
+                    0.1,
+                    100
+                );
+
+                camera.position.z = 8;
+
+
+                /* RENDERER */
+
+                renderer = new THREE.WebGLRenderer({
+
+                    canvas: canvas,
+
+                    alpha: true,
+
+                    antialias: !isTouchDevice,
+
+                    powerPreference: "low-power"
+
+                });
+
+
+                renderer.setPixelRatio(
+
+                    Math.min(window.devicePixelRatio, 1.5)
+
+                );
+
+
+                renderer.setSize(
+
+                    sceneContainer.clientWidth,
+
+                    sceneContainer.clientHeight
+
+                );
+
+
+                renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+
+                /* MAIN GROUP */
+
+                mainGroup = new THREE.Group();
+
+                scene.add(mainGroup);
+
+
+                /* CENTRAL OBJECT */
+
+                const geometry = new THREE.IcosahedronGeometry(
+                    1.25,
+                    1
+                );
+
+
+                const material = new THREE.MeshBasicMaterial({
+
+                    color: 0xffffff,
+
+                    wireframe: true,
+
+                    transparent: true,
+
+                    opacity: 0.85
+
+                });
+
+
+                const centralObject = new THREE.Mesh(
+                    geometry,
+                    material
+                );
+
+
+                mainGroup.add(centralObject);
+
+
+                /* INNER SPHERE */
+
+                const innerGeometry = new THREE.IcosahedronGeometry(
+                    0.65,
+                    2
+                );
+
+
+                const innerMaterial = new THREE.MeshBasicMaterial({
+
+                    color: 0xffffff,
+
+                    wireframe: true,
+
+                    transparent: true,
+
+                    opacity: 0.25
+
+                });
+
+
+                const innerObject = new THREE.Mesh(
+                    innerGeometry,
+                    innerMaterial
+                );
+
+
+                mainGroup.add(innerObject);
+
+
+                /* ORBITAL RINGS */
+
+                const rings = [];
+
+
+                for (let i = 0; i < 3; i++) {
+
+                    const ringGeometry = new THREE.TorusGeometry(
+
+                        2 + i * 0.35,
+
+                        0.008,
+
+                        8,
+
+                        100
+
+                    );
+
+
+                    const ringMaterial = new THREE.MeshBasicMaterial({
+
+                        color: 0xffffff,
+
+                        transparent: true,
+
+                        opacity: 0.55 - i * 0.12
+
+                    });
+
+
+                    const ring = new THREE.Mesh(
+
+                        ringGeometry,
+
+                        ringMaterial
+
+                    );
+
+
+                    ring.rotation.x = Math.PI / 2 + i * 0.4;
+
+                    ring.rotation.y = i * 0.5;
+
+
+                    mainGroup.add(ring);
+
+                    rings.push(ring);
+
+                }
+
+
+                /* FLOATING PARTICLES */
+
+                const particleCount = isTouchDevice ? 250 : 650;
+
+                const particlePositions = new Float32Array(
+                    particleCount * 3
+                );
+
+
+                for (let i = 0; i < particleCount; i++) {
+
+                    particlePositions[i * 3] =
+                        (Math.random() - 0.5) * 12;
+
+                    particlePositions[i * 3 + 1] =
+                        (Math.random() - 0.5) * 12;
+
+                    particlePositions[i * 3 + 2] =
+                        (Math.random() - 0.5) * 8;
+
+                }
+
+
+                const particleGeometry = new THREE.BufferGeometry();
+
+
+                particleGeometry.setAttribute(
+
+                    "position",
+
+                    new THREE.BufferAttribute(
+                        particlePositions,
+                        3
+                    )
+
+                );
+
+
+                const particleMaterial = new THREE.PointsMaterial({
+
+                    color: 0xffffff,
+
+                    size: 0.018,
+
+                    transparent: true,
+
+                    opacity: 0.65
+
+                });
+
+
+                const particles = new THREE.Points(
+
+                    particleGeometry,
+
+                    particleMaterial
+
+                );
+
+
+                scene.add(particles);
+
+
+                /* MOUSE INTERACTION */
+
+                let targetRotationX = 0;
+
+                let targetRotationY = 0;
+
+
+                if (!isTouchDevice && !reducedMotion) {
+
+                    document.addEventListener("mousemove", (event) => {
+
+                        targetRotationY =
+
+                            (event.clientX / window.innerWidth - 0.5) * 0.3;
+
+
+                        targetRotationX =
+
+                            (event.clientY / window.innerHeight - 0.5) * 0.3;
+
+                    });
+
+                }
+
+
+                /* ANIMATION */
+
+                function animate() {
+
+                    if (!isRendering) return;
+
+
+                    animationFrame = requestAnimationFrame(animate);
+
+
+                    if (!reducedMotion) {
+
+                        mainGroup.rotation.y += 0.002;
+
+                        mainGroup.rotation.x += 0.001;
+
+
+                        mainGroup.rotation.y +=
+
+                            (targetRotationY - mainGroup.rotation.y) * 0.01;
+
+
+                        mainGroup.rotation.x +=
+
+                            (targetRotationX - mainGroup.rotation.x) * 0.01;
+
+
+                        innerObject.rotation.y -= 0.003;
+
+                        innerObject.rotation.x += 0.002;
+
+
+                        rings.forEach((ring, index) => {
+
+                            ring.rotation.z += 0.001 * (index + 1);
+
+                        });
+
+
+                        particles.rotation.y += 0.0003;
+
+                    }
+
+
+                    renderer.render(scene, camera);
+
+                }
+
+
+                // Start only when the browser tab is visible.
+
+                isRendering = !document.hidden;
+
+                if (isRendering) animate();
+
+
+                /* RESIZE */
+
+                window.addEventListener("resize", () => {
+
+                    if (!renderer || !camera) return;
+
+
+                    const width = sceneContainer.clientWidth;
+
+                    const height = sceneContainer.clientHeight;
+
+
+                    camera.aspect = width / height;
+
+                    camera.updateProjectionMatrix();
+
+
+                    renderer.setSize(width, height);
+
+                });
+
+
+                /* TAB VISIBILITY */
+
+                document.addEventListener("visibilitychange", () => {
+
+                    if (document.hidden) {
+
+                        isRendering = false;
+
+                        cancelAnimationFrame(animationFrame);
+
+                    } else {
+
+                        if (!isRendering) {
+
+                            isRendering = true;
+
+                            animate();
+
+                        }
+
+                    }
+
+                });
+
+
+            } catch (error) {
+
+                console.warn("3D scene could not start:", error);
+
+                // HTML fallback remains visible.
+
+            }
+
+        }
+
+
+        /* =================================
+           START 3D SCENE
+        ================================= */
+
+        if (reducedMotion) {
+
+            // Show a static scene for reduced-motion users.
+
+            createScene();
+
+        } else {
+
+            createScene();
+
+        }
+
+
+        /* =================================
+           PAGE TRANSITION
+        ================================= */
+
+        document.querySelectorAll(".page-link").forEach(link => {
+
+            link.addEventListener("click", function(event) {
+
+                const destination = this.getAttribute("href");
+
+
+                if (!destination || destination === "projects.html") {
+
+                    return;
+
+                }
+
+
+                // Respect reduced motion.
+
+                if (reducedMotion || !window.gsap || !transition) {
+
+                    return;
+
+                }
+
+
+                event.preventDefault();
+
+
+                gsap.to(transition, {
+
+                    scaleY: 1,
+
+                    transformOrigin: "bottom",
+
+                    duration: 0.65,
+
+                    ease: "power4.inOut",
+
+                    onComplete: () => {
+
+                        window.location.href = destination;
+
+                    }
+
+                });
+
+            });
+
+        });
+
+
+        /* =================================
+           INITIAL PAGE ANIMATION
+        ================================= */
+
+        if (window.gsap && !reducedMotion) {
+
+            gsap.from(".construction-content > *", {
+
+                opacity: 0,
+
+                y: 35,
+
+                duration: 1,
+
+                stagger: 0.12,
+
+                ease: "power3.out",
+
+                delay: 0.2
+
+            });
+
+        }
+
+
+    </script>
+
+</body>
+
+</html>
